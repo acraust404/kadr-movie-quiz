@@ -128,18 +128,66 @@ const extra=[
 ["Кинофакты","Кто сыграл Тони Старка в киновселенной Marvel?",["Крис Эванс","Роберт Дауни-младший","Марк Руффало","Крис Хемсворт"],1]
 ];
 bank.push(...extra.map(([c,q,a,x])=>({c,q,a,x})));
+const illustrated=[
+{c:'Узнай фильм по кадру',q:'К какому фильму относится кадр с паровозом и Бастером Китоном?',a:['Генерал','Шерлок-младший','Навигатор','Пароходный Билл'],x:0,fallback:'Немая комедия 1926 года о машинисте Джонни Грэе.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/The_General,_front.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:The_General,_front.jpg'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма кадр с Бастером Китоном и гражданской войной?',a:['Шерлок-младший','Генерал','Наше гостеприимство','Семь шансов'],x:1,fallback:'Герой — машинист Джонни Грэй, который пытается вернуть свой поезд.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/The_General_18.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:The_General_18.jpg'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма этот кадр с матросами на броненосце?',a:['Андрей Рублёв','Броненосец «Потёмкин»','Иван Грозный','Летят журавли'],x:1,fallback:'Немой фильм Сергея Эйзенштейна 1925 года.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Potemkin-still6.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:Potemkin-still6.jpg'},
+{c:'Узнай фильм по кадру',q:'Как называется фильм Сергея Эйзенштейна, показанный на кадре?',a:['Стачка','Октябрь','Броненосец «Потёмкин»','Человек с киноаппаратом'],x:2,fallback:'Знаменитая сцена связана с восстанием на корабле в 1905 году.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Potemkin-still5.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:Potemkin-still5.jpg'},
+{c:'Узнай фильм по кадру',q:'Какой экспрессионистский фильм показан на кадре с доктором и сомнамбулой?',a:['Носферату','Кабинет доктора Калигари','Голем','Фауст'],x:1,fallback:'Немой немецкий фильм Роберта Вине, вышедший в 1920 году.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/CABINETOFDRCALIGARI-02.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-02.jpg'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма герой по имени Чезаре?',a:['Кабинет доктора Калигари','Метрополис','Носферату','Голем'],x:0,fallback:'Чезаре — сомнамбула из немецкой классики Роберта Вине.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/CABINETOFDRCALIGARI-03.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-03.jpg'},
+{c:'Узнай фильм по кадру',q:'Как называется фильм с доктором Калигари и яркими декорациями?',a:['Кабинет доктора Калигари','Кабинет восковых фигур','Носферату','Вампир'],x:0,fallback:'Немой фильм Роберта Вине с нарочито искажёнными декорациями.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/CABINETOFDRCALIGARI-04.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:CABINETOFDRCALIGARI-04.jpg'},
+{c:'Узнай фильм по кадру',q:'Какой немецкий фильм ужасов изображает этот кадр с актёром Конрадом Фейдтом?',a:['Носферату','Кабинет доктора Калигари','Фауст','Голем'],x:1,fallback:'Фейдт сыграл сомнамбулу Чезаре в фильме 1920 года.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Caligari_1920_still_02.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:Caligari_1920_still_02.jpg'},
+{c:'Узнай фильм по кадру',q:'Какой фильм о вампире графе Орлоке показан на кадре?',a:['Дракула','Носферату','Вампир','Кабинет доктора Калигари'],x:1,fallback:'Немое немецкое кино Фридриха Вильгельма Мурнау, 1922 год.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Nosferatu_(1922)_-_Count_Orlok_Standing_In_A_Wooden_Doorway_(Greyscale).png?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Nosferatu_(film_screenshots)'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма сцена, где Орлок поднимается по лестнице?',a:['Носферату','Дракула','Вампир','Вий'],x:0,fallback:'Граф Орлок — вампир из фильма Мурнау 1922 года.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Nosferatu_(1922)_-_Count_Orlok_Climbing_Up_The_Stairs.gif?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Nosferatu_(film_screenshots)'},
+{c:'Узнай фильм по кадру',q:'Как называется фильм, кадр из которого показывает Чарли Чаплина и Джеки Кугана?',a:['Малыш','Золотая лихорадка','Огни большого города','Цирк'],x:0,fallback:'Немая трагикомедия Чаплина о Бродяге и маленьком Джоне.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2424.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:Still_from_Charles_Chaplin_-_The_Kid_-_1921_-_Charles_Chaplin_Productions_-_EYE_FOT2424.jpg'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма Бастера Китона кадр, где герой оказывается внутри кинозала?',a:['Генерал','Шерлок-младший','Навигатор','Наше гостеприимство'],x:1,fallback:'Герой — киномеханик, который мечтает стать сыщиком.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Silent_film_theater_in_Sherlock_Jr.,_1924.png?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Sherlock_Jr.'},
+{c:'Узнай фильм по кадру',q:'Как называется немая комедия, где Бастер Китон попадает внутрь фильма?',a:['Шерлок-младший','Генерал','Пароходный Билл','Семь шансов'],x:0,fallback:'Фильм 1924 года о киномеханике и его невероятном сне.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Sherlock_Jr_(1924)_-_1.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Sherlock_Jr.'},
+{c:'Узнай фильм по кадру',q:'Какой фильм Жоржа Мельеса показывает путешествие к Луне?',a:['Путешествие на Луну','Путешествие к центру Земли','Голова профессора Доуэля','Звёздный мальчик'],x:0,fallback:'Фантастическая короткометражка 1902 года с ракетой в глазу Луны.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/A_Trip_to_the_Moon_(Le_Voyage_dans_la_Lune).jpg?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Le_voyage_dans_la_lune_(film_screenshots)'},
+{c:'Узнай фильм по кадру',q:'Как называется ранний фантастический фильм с лицом Луны?',a:['Путешествие на Луну','Метрополис','Аэлита','Человек с Луны'],x:0,fallback:'Фильм Жоржа Мельеса, снятый в 1902 году.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/A_Trip_to_the_Moon_(Le_Voyage_dans_la_Lune)_(cropped).jpg?width=900',credit:'https://commons.wikimedia.org/wiki/Category:Le_voyage_dans_la_lune_(film_screenshots)'},
+{c:'Узнай фильм по кадру',q:'Из какого фильма кадр с актрисой Марселин Дэй на корабле?',a:['Морской ястреб','Капитан Спасение','Генерал','Малыш'],x:1,fallback:'Американская немая драма 1927 года Captain Salvation.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/Captain_Salvation_(SAYRE_14268).jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:Captain_Salvation_(SAYRE_14268).jpg'},
+{c:'Узнай фильм по кадру',q:'К какому фильму относится этот кадр с Бастером Китоном?',a:['Генерал','Шерлок-младший','Навигатор','Малыш'],x:0,fallback:'Бастер Китон играет машиниста Джонни Грэя.',img:'https://commons.wikimedia.org/wiki/Special:FilePath/The_General_01.jpg?width=900',credit:'https://commons.wikimedia.org/wiki/File:The_General_01.jpg'}
+];
+const more=[
+['Режиссёры','Кто снял фильм «Паразиты»?',['Пон Джун Хо','Пак Чхан Ук','Ким Ки Дук','Хирокадзу Корээда'],0],
+['Режиссёры','Кто поставил «Челюсти»?',['Ридли Скотт','Стивен Спилберг','Джордж Лукас','Фрэнсис Форд Коппола'],1],
+['Режиссёры','Кто снял «Красоту по-американски»?',['Сэм Мендес','Дэвид Финчер','Пол Томас Андерсон','Рон Ховард'],0],
+['Режиссёры','Кто режиссёр фильма «Лабиринт Фавна»?',['Альфонсо Куарон','Гильермо дель Торо','Алехандро Гонсалес Иньярриту','Гильермо Арриага'],1],
+['Режиссёры','Кто снял фильм «Она» 2013 года?',['Спайк Джонс','Ноа Баумбак','Ричард Линклейтер','Джонатан Глейзер'],0],
+['Актёры','Кто сыграл главного героя в фильме «Изгой»?',['Брюс Уиллис','Том Хэнкс','Кевин Костнер','Мэтт Деймон'],1],
+['Актёры','Кто сыграл Эдварда руки-ножницы?',['Джонни Депп','Ривер Феникс','Киану Ривз','Кристиан Слейтер'],0],
+['Актёры','Кто исполнил роль Эрин Брокович в одноимённом фильме?',['Сандра Буллок','Джулия Робертс','Джоди Фостер','Мег Райан'],1],
+['Актёры','Кто сыграл Чёрную вдову в фильмах Marvel?',['Эмили Блант','Элизабет Олсен','Скарлетт Йоханссон','Бри Ларсон'],2],
+['Кинофакты','Как называется школа магии в фильмах о Гарри Поттере?',['Шармбатон','Хогвартс','Дурмстранг','Ильверморни'],1],
+['Кинофакты','Какой кодовый номер у агента Джеймса Бонда?',['007','009','001','008'],0],
+['Кинофакты','Как зовут льва из «Хроник Нарнии»?',['Муфаса','Аслан','Симба','Шерхан'],1],
+['Кинофакты','Какой напиток заказывает Чувак в фильме «Большой Лебовски»?',['Маргариту','Белый русский','Мохито','Манхэттен'],1],
+['Саундтреки','Кто написал музыку к фильму «Крёстный отец»?',['Эннио Морриконе','Нино Рота','Джон Уильямс','Бернард Херрманн'],1],
+['Саундтреки','Какая группа исполняет песню «Stayin’ Alive» из «Лихорадки субботнего вечера»?',['Queen','Bee Gees','ABBA','The Beatles'],1],
+['Анимация','Как зовут свинью из мультфильма «Моана»?',['Пуа','Хэй-Хэй','Таматоа','Тала'],0],
+['Анимация','Кто тренирует дракона Беззубика в мультфильме «Как приручить дракона»?',['Иккинг','Астрид','Сморкала','Плевака'],0],
+['Анимация','Как называется город из мультфильма «Зверополис»?',['Метроувиль','Зверополис','Спрингфилд','Рататуй'],1],
+['Мировое кино','Какой испанский режиссёр снял «Кожу, в которой я живу»?',['Педро Альмодовар','Карлос Саура','Алекс де ла Иглесиа','Хулио Медем'],0],
+['Классика','Как зовут главного героя фильма «Таксист»?',['Трэвис Бикл','Майкл Корлеоне','Джейк Ламотта','Фрэнк Серпико'],0],
+['Фантастика','Как называется компьютерный корабль в фильме «Чужой»?',['Ностромо','Энтерпрайз','Дискавери','Сулако'],0],
+['Фантастика','Как называется город Бэтмена?',['Метрополис','Готэм','Централ-сити','Стар-сити'],1]
+];
+bank.push(...illustrated,...more.map(([c,q,a,x])=>({c,q,a,x})));
+bank.forEach((q,i)=>q.id='q'+i);
 let questions=[],idx=0,score=0,bot=0,mode='solo',lastMode='solo',clock=null,time=20,locked=false;
 const $=s=>document.querySelector(s);function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active')}
 let usedQuestionIds=[],recentQuestionIds=[];
 function readQuestionIds(key,fallback){try{const saved=localStorage.getItem(key);return saved?JSON.parse(saved):fallback}catch{return fallback}}
+function normalizeQuestionIds(values){return values.flatMap(v=>{if(typeof v==='string'&&v.startsWith('q'))return [v];return bank.filter(q=>q.q===v).map(q=>q.id)})}
+function shuffled(list){const result=[...list];for(let i=result.length-1;i>0;i--){let j;if(window.crypto?.getRandomValues){const a=new Uint32Array(1);window.crypto.getRandomValues(a);j=a[0]%(i+1)}else j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]]}return result}
 function pickQuestions(){
- const recent=readQuestionIds('kadr-recent-v1',recentQuestionIds);
- let used=readQuestionIds('kadr-used-v1',usedQuestionIds);
- let available=bank.filter(q=>!used.includes(q.q));
- if(available.length<10){used=[...recent];available=bank.filter(q=>!recent.includes(q.q))}
- const chosen=available.sort(()=>Math.random()-.5).slice(0,10);
- usedQuestionIds=[...new Set([...used,...chosen.map(q=>q.q)])];
- recentQuestionIds=[...recent,...chosen.map(q=>q.q)].slice(-20);
+ let recent=normalizeQuestionIds(readQuestionIds('kadr-recent-v1',recentQuestionIds)).slice(-40);
+ let used=normalizeQuestionIds(readQuestionIds('kadr-used-v1',usedQuestionIds));
+ let available=bank.filter(q=>!used.includes(q.id)&&!recent.includes(q.id));
+ if(available.length<10){used=[];available=bank.filter(q=>!recent.includes(q.id))}
+ if(available.length<10){recent=[];available=[...bank]}
+ const chosen=shuffled(available).slice(0,10);
+ usedQuestionIds=[...new Set([...used,...chosen.map(q=>q.id)])];
+ recentQuestionIds=[...recent,...chosen.map(q=>q.id)].slice(-40);
  try{localStorage.setItem('kadr-used-v1',JSON.stringify(usedQuestionIds));localStorage.setItem('kadr-recent-v1',JSON.stringify(recentQuestionIds))}catch{}
  return chosen
 }function startGame(m){mode=m;lastMode=m;questions=pickQuestions();idx=0;score=0;bot=0;$('#myscore').textContent=0;$('#botscore').textContent=0;$('#qtotal').textContent=questions.length;$('#opponentbox').style.display=m==='solo'?'none':'';show('play');draw()}
@@ -147,6 +195,8 @@ function setCatMood(mood,line){const cat=document.getElementById("filmcat");if(c
 function answer(n){if(locked)return;locked=true;clearInterval(clock);let q=questions[idx],buttons=[...document.querySelectorAll(".answer")];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.x)b.classList.add("correct");if(i===n&&n!==q.x)b.classList.add("wrong")});if(n===q.x){score+=Math.min(100,Math.max(50,Math.round(50+time*2.5)));document.getElementById("feedback").textContent="Верно! Отличный кинокадр 🎞";setCatMood("happy","Мур-р! Отлично!")}else{document.getElementById("feedback").textContent=n<0?"Время вышло. Правильный ответ подсвечен.":"Не угадал. Правильный ответ подсвечен.";setCatMood("sad",n<0?"Ой, время…":"Ничего, попробуем ещё!")}document.getElementById("myscore").textContent=score;if(mode!=="solo"){bot+=Math.random()<.58?100:0;document.getElementById("botscore").textContent=bot}document.getElementById("next").disabled=false}function nextQuestion(){idx++;if(idx>=questions.length){$('#bar').style.width='100%';showResult();return}draw()}
 function showResult(){clearInterval(clock);let title,text,trophy,won=false;if(mode==="solo"){won=score>=500;title=score>=800?"Критик с большим К!":score>=500?"Хороший киноман":"Есть что пересмотреть 🍿";text="Ты набрал <strong>"+score+"</strong> очков из возможных 1000.";trophy=score>=430?"🏆":"🎞️"}else if(score>bot){won=true;title="Ты победил!";text="Твой счёт <strong>"+score+"</strong> : "+bot+". Киноинтуиция на высоте.";trophy="🏆"}else if(score===bot){title="Ничья!";text="Оба набрали по <strong>"+score+"</strong> очков. Нужен реванш.";trophy="🤝"}else{title="Соперник впереди";text="Счёт <strong>"+score+"</strong> : "+bot+". Пора брать реванш!";trophy="🍿"}document.getElementById("trophy").textContent=trophy;document.getElementById("resulttitle").textContent=title;document.getElementById("resulttext").innerHTML=text;let rc=document.getElementById("resultcat"),rs=document.querySelector(".result");rs.classList.remove("fireworks","tears");rc.className="filmcat result-cat "+(won?"victory":"defeat");rc.querySelector(".cat-sprite").src=won?"cat-happy.png":"cat-sad.png";document.getElementById("resultbubble").textContent=won?"Ура! Мы победили!":"В следующий раз получится!";rs.classList.add(won?"fireworks":"tears");show("result")}function goHome(){clearInterval(clock);show('home')}document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#play').classList.contains('active')&&!$('#next').disabled)nextQuestion()});
 </script></body></html>
+
+
 
 
 
