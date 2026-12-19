@@ -88,13 +88,26 @@ const extra=[
 bank.push(...extra.map(([c,q,a,x])=>({c,q,a,x})));
 let questions=[],idx=0,score=0,bot=0,mode='solo',lastMode='solo',clock=null,time=20,locked=false;
 const $=s=>document.querySelector(s);function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));$('#'+id).classList.add('active')}
-function startGame(m){mode=m;lastMode=m;questions=[...bank].sort(()=>Math.random()-.5).slice(0,10);idx=0;score=0;bot=0;$('#myscore').textContent=0;$('#botscore').textContent=0;$('#qtotal').textContent=questions.length;$('#opponentbox').style.display=m==='solo'?'none':'';show('play');draw()}
+let usedQuestionIds=[],recentQuestionIds=[];
+function readQuestionIds(key,fallback){try{const saved=localStorage.getItem(key);return saved?JSON.parse(saved):fallback}catch{return fallback}}
+function pickQuestions(){
+ const recent=readQuestionIds('kadr-recent-v1',recentQuestionIds);
+ let used=readQuestionIds('kadr-used-v1',usedQuestionIds);
+ let available=bank.filter(q=>!used.includes(q.q));
+ if(available.length<10){used=[...recent];available=bank.filter(q=>!recent.includes(q.q))}
+ const chosen=available.sort(()=>Math.random()-.5).slice(0,10);
+ usedQuestionIds=[...new Set([...used,...chosen.map(q=>q.q)])];
+ recentQuestionIds=[...recent,...chosen.map(q=>q.q)].slice(-20);
+ try{localStorage.setItem('kadr-used-v1',JSON.stringify(usedQuestionIds));localStorage.setItem('kadr-recent-v1',JSON.stringify(recentQuestionIds))}catch{}
+ return chosen
+}function startGame(m){mode=m;lastMode=m;questions=pickQuestions();idx=0;score=0;bot=0;$('#myscore').textContent=0;$('#botscore').textContent=0;$('#qtotal').textContent=questions.length;$('#opponentbox').style.display=m==='solo'?'none':'';show('play');draw()}
 function draw(){locked=false;time=20;let q=questions[idx];$('#qnum').textContent=idx+1;$('#bar').style.width=(idx/questions.length*100)+'%';$('#category').textContent=q.c;let frame=$('#framebox'),img=$('#frameimg');if(q.img){frame.classList.add('show');img.onerror=()=>{img.onerror=null;frame.classList.add('unavailable');$('#framefallback').textContent=q.fallback};img.onload=()=>frame.classList.remove('unavailable');img.src=q.img;$('#framecredit').href=q.credit}else{frame.classList.remove('show','unavailable');img.removeAttribute('src')}$('#question').textContent=q.q;$('#feedback').textContent='';$('#next').disabled=true;$('#next').textContent=idx===questions.length-1?'Итоги&nbsp; ✦':'Дальше&nbsp; →';$('#timer').textContent='⏱ 20 сек';$('#timer').classList.remove('low');let a=$('#answers');a.innerHTML='';q.a.forEach((v,n)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+n)+'   '+v;b.onclick=()=>answer(n);a.appendChild(b)});clearInterval(clock);clock=setInterval(()=>{time--;$('#timer').textContent='⏱ '+time+' сек';if(time<=5)$('#timer').classList.add('low');if(time<=0)answer(-1)},1000)}
 function answer(n){if(locked)return;locked=true;clearInterval(clock);let q=questions[idx],buttons=[...document.querySelectorAll('.answer')];buttons.forEach((b,i)=>{b.disabled=true;if(i===q.x)b.classList.add('correct');if(i===n&&n!==q.x)b.classList.add('wrong')});if(n===q.x){score+=Math.min(100,Math.max(50,Math.round(50+time*2.5)));$('#feedback').textContent='Верно! Отличный кинокадр 🎞';}else $('#feedback').textContent=n<0?'Время вышло. Правильный ответ подсвечен.':'Не угадал. Правильный ответ подсвечен.';$('#myscore').textContent=score;if(mode!=='solo'){bot+=Math.random()<.58?100:0;$('#botscore').textContent=bot}$('#next').disabled=false}
 function nextQuestion(){idx++;if(idx>=questions.length){$('#bar').style.width='100%';showResult();return}draw()}
 function showResult(){clearInterval(clock);let title,text,trophy;if(mode==='solo'){title=score>=800?'Критик с большим К!':score>=500?'Хороший киноман':'Есть что пересмотреть 🍿';text=`Ты набрал <strong>${score}</strong> очков из возможных 1000.`;trophy=score>=430?'🏆':'🎞️'}else if(score>bot){title='Ты победил!';text=`Твой счёт <strong>${score}</strong> : ${bot}. Киноинтуиция на высоте.`;trophy='🏆'}else if(score===bot){title='Ничья!';text=`Оба набрали по <strong>${score}</strong> очков. Нужен реванш.`;trophy='🤝'}else{title='Соперник впереди';text=`Счёт <strong>${score}</strong> : ${bot}. Пора брать реванш!`;trophy='🍿'}$('#trophy').textContent=trophy;$('#resulttitle').textContent=title;$('#resulttext').innerHTML=text;show('result')}
 function goHome(){clearInterval(clock);show('home')}document.addEventListener('keydown',e=>{if(e.key==='Enter'&&$('#play').classList.contains('active')&&!$('#next').disabled)nextQuestion()});
 </script></body></html>
+
 
 
 
